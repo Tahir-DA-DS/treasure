@@ -1,0 +1,8 @@
+MONGODB_URI=mongodb+srv://iruleadeleye:D2SO96lUIW8mVmX7@cluster0.nnfeqma.mongodb.net/treasure
+JWT_SECRET=cwqXil6tWaUxJv4vAOw2eqWIor2JxS8zWOliNzUWfdY=
+FRONTEND_URL=http://localhost:5173
+ADMIN_EMAIL= iruleadeleye@gmail.com
+ADMIN_PASSWORD=treasure001
+# Which school this server is for: bright-hills or treasure-crest (see backend/schools/)
+SCHOOL=treasure-crest
+DNS_SERVERS=8.8.8.8,1.1.1.1

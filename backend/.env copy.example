@@ -1,0 +1,9 @@
+MONGODB_URI=
+JWT_SECRET=
+FRONTEND_URL=http://localhost:5173
+ADMIN_EMAIL=
+ADMIN_PASSWORD=
+# Which school this server is for: bright-hills or treasure-crest (see backend/schools/)
+SCHOOL=bright-hills
+# Only if you see 'querySrv ECONNREFUSED' (your network blocks the Atlas DNS lookup):
+# DNS_SERVERS=8.8.8.8,1.1.1.1
