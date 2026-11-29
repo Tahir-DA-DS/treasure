@@ -35,7 +35,7 @@ export function buildTreasureCrest(pupil, cls, term, { draft = false } = {}) {
         h('div', { class: 'l' }, f("Pupil's Name:", pupil.name.toUpperCase()), h('div', { class: 'pair' }, f('Class:', cls.name), f('Session:', term.session)),
           h('div', { class: 'pair' }, f('Obtainable Score:', pupil.obtainable), f('Score Obtained:', pupil.obtained))),
         h('div', { class: 'r' }, f('Term:', (term.term || '').replace(/\s*term$/i, '')), f(school.features.attendanceLabel === 'Times absent' ? 'No. of times absent:' : school.features.attendanceLabel + ':', rep.att),
-          f('No. in class:', pupil.classSize), f('Average:', pupil.average == null ? '' : pupil.average + ' %'), f('Position:', pupil.position ? `${pupil.position} / ${pupil.classSize}` : ''))),
+          f('No. in class:', pupil.classSize), f('Average:', pupil.average == null ? '' : pupil.average + ' %'), f('Position:', pupil.position && (school.features.showPosition === 'always' || term.pos === 'yes') ? `${pupil.position} / ${pupil.classSize}` : ''))),
       h('table', { class: 'tg', style: `--rh:${rowH}mm` }, h('colgroup', {}, COLS.map(w => h('col', { style: `width:${w}%` }))),
         h('tr', {}, ['S/N', 'SUBJECT'].map(t => h('th', {}, t)), h('th', {}, '1st CA', h('br'), school.marks.a), h('th', {}, '2nd CA', h('br'), school.marks.b),
           h('th', {}, 'EXAM', h('br'), school.marks.e), h('th', {}, 'TOTAL', h('br'), school.marks.total), ['POSITION', 'GRADE', 'REMARK'].map(t => h('th', {}, t))), body),
