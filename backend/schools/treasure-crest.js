@@ -13,7 +13,7 @@ module.exports = {
   admPlaceholder: 'David Steven, TCSA/25/0014\nMary John, TCSA/25/0015',
   backupPrefix: 'treasure-crest-backup',
 
-  termFields: ['term', 'session', 'date'],
+  termFields: ['term', 'session', 'open', 'resumed', 'vacated', 'resumption', 'date'],
   currency: '₦',
 
   marks: { a: 20, b: 20, e: 60, total: 100 },
@@ -25,7 +25,7 @@ module.exports = {
     fees: true,
     subjectPosition: true,
     attendanceLabel: 'Times absent',
-    showPosition: 'always',
+    showPosition: 'setting',
     statusLevels: [],
   },
 
