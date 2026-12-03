@@ -49,6 +49,11 @@ export const Fees = {                                                  // admin 
   get: classId => api(`/classes/${classId}/fees`),                     // { studentId: { next, owed } }
   save: (classId, items) => put(`/classes/${classId}/fees`, { items }),
 };
+export const Signature = {                                             // schools with the signature feature
+  get: () => api('/signature'),
+  save: image => put('/signature', { image }),
+  remove: () => del('/signature'),
+};
 export const Term = {
   get: () => api('/term'), save: term => put('/term', term),
   closeCheck: () => api('/term/close-check'),

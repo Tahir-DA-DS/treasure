@@ -7,6 +7,7 @@ import { missingFields, incompleteReports } from '../src/lib/reportCheck.js';
 import { applySchool, applyBrand } from '../src/school.js';
 import { renderLogin } from '../src/views/login.js';
 import { pupilFileName, uniqueNames } from '../src/lib/fileName.js';
+import { removeWhite } from '../src/lib/signatureImage.js';
 import { BH, TC } from './schools.js';
 import { buildSheet } from '../src/print/sheet.js';
 
@@ -227,5 +228,21 @@ describe('file names for individual sheets', () => {
   });
   it('keeps names unique inside a class', () => {
     expect(uniqueNames([{ name: 'Ann Bee' }, { name: 'Ann Bee' }, { name: 'Tom Cat' }], { name: 'Primary 1' })).toEqual(['Ann-Bee_Primary-1', 'Ann-Bee_Primary-1-2', 'Tom-Cat_Primary-1']);
+  });
+});
+
+describe("head master's signature", () => {
+  const pupil = { id: 'p1', name: 'A B', adm: '1', rows: [], obtainable: 0, obtained: 0, average: null, position: null, classSize: 1, terms: [null, null, null], report: { b: [0, 0, 0, 0, 0], att: 0, rem: '', prin: '', st: '', fees: {} } };
+  const cls = { name: 'Primary 1', level: 'primary' }, img = 'data:image/png;base64,iVBORw0KGgo=';
+  it('prints on the Treasure Crest sheet only when uploaded', () => {
+    applySchool(TC);
+    expect(buildSheet(pupil, cls, { term: 'First', date: '1 Dec', signature: img }).querySelector('.sg img').getAttribute('src')).toBe(img);
+    expect(buildSheet(pupil, cls, { term: 'First', date: '1 Dec' }).querySelector('.sg img')).toBeNull();
+    applySchool(BH);
+  });
+  it('turns white paper transparent and keeps dark ink', () => {
+    const px = new Uint8ClampedArray([255, 255, 255, 255, 20, 20, 90, 255, 200, 200, 200, 255]);
+    removeWhite(px);
+    expect(px[3]).toBe(0); expect(px[7]).toBe(255); expect(px[11]).toBeGreaterThan(0); expect(px[11]).toBeLessThan(255);
   });
 });

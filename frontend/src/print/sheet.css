@@ -73,3 +73,8 @@
 .sheet.tc .tl.sm {font-size:7.8pt} .sheet.tc .tl>.v {font-weight:normal;white-space:normal}
 .sheet.tc .tsg {display:flex;gap:6mm;margin-top:3mm} .sheet.tc .tsg>.tl {flex:1}
 .sheet.tc .tnote {margin-top:auto;text-align:center;font-weight:bold;font-size:7.4pt;padding-top:1mm}
+
+/* Head master's signature (Treasure Crest): image on the line, date on the right */
+.sheet.tc .tsg.has-sig, .sheet.tc .tsg:has(.sg.has) {margin-top:8mm}
+.sheet.tc .sg .v {position:relative;text-align:right}
+.sheet.tc .sg.has .v img {position:absolute;left:1mm;bottom:.4mm;height:11mm;max-width:32mm;object-fit:contain;mix-blend-mode:multiply}
