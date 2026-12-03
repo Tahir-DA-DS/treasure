@@ -14,8 +14,9 @@ const ln = (label, value, small) => h('div', { class: 'tl' + (small ? ' sm' : ''
 
 export function buildTreasureCrest(pupil, cls, term, { draft = false } = {}) {
   const rep = pupil.report, fees = rep.fees || {}, { primary, accent, paper } = school.theme;
+  const hasSignature = school.features.signature && !!term.signature;
   const count = Math.max(MIN_ROWS, pupil.rows.length);
-  const rowH = Math.min(6.2, (term.signature && school.features.signature ? 98 : 104) / count);   // keeps long subject lists on one page
+  const rowH = Math.min(6.2, (hasSignature ? 98 : 104) / count);   // keeps long subject lists on one page
 
   const body = Array.from({ length: count }, (_, i) => {
     const r = pupil.rows[i], scored = r && r.total != null;
@@ -49,6 +50,6 @@ export function buildTreasureCrest(pupil, cls, term, { draft = false } = {}) {
       school.features.fees && h('div', { class: 'tfees' }, h('h3', {}, 'FEES SUMMARY:'),
         h('div', { class: 'trio' }, ln("Next Term's Fee:", money(fees.next)), ln('Fees Owed:', money(fees.owed)), ln('Total:', money(total)))),
       ln("CLASS TEACHER'S REMARK:", rep.rem, true), ln("H/M's REMARKS:", rep.prin, true),
-      h('div', { class: 'tsg' }, ln("CLASS TEACHER'S SIGN / DATE:", '', true), signLine("HEAD MASTER'S SIGN / DATE:", term.date, school.features.signature ? term.signature : '')),
+      h('div', { class: 'tsg' + (hasSignature ? ' has-sig' : '') }, ln("CLASS TEACHER'S SIGN / DATE:", '', true), signLine("HEAD MASTER'S SIGN / DATE:", term.date, hasSignature ? term.signature : '')),
       h('div', { class: 'tnote' }, `*This report is computer-generated. All scores are out of ${school.marks.total}. Remarks are based on student's performance.*`)));
 }

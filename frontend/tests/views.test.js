@@ -236,8 +236,12 @@ describe("head master's signature", () => {
   const cls = { name: 'Primary 1', level: 'primary' }, img = 'data:image/png;base64,iVBORw0KGgo=';
   it('prints on the Treasure Crest sheet only when uploaded', () => {
     applySchool(TC);
-    expect(buildSheet(pupil, cls, { term: 'First', date: '1 Dec', signature: img }).querySelector('.sg img').getAttribute('src')).toBe(img);
-    expect(buildSheet(pupil, cls, { term: 'First', date: '1 Dec' }).querySelector('.sg img')).toBeNull();
+    const withSignature = buildSheet(pupil, cls, { term: 'First', date: '1 Dec', signature: img });
+    expect(withSignature.querySelector('.sg img').getAttribute('src')).toBe(img);
+    expect(withSignature.querySelector('.tsg').classList.contains('has-sig')).toBe(true);
+    const withoutSignature = buildSheet(pupil, cls, { term: 'First', date: '1 Dec' });
+    expect(withoutSignature.querySelector('.sg img')).toBeNull();
+    expect(withoutSignature.querySelector('.tsg').classList.contains('has-sig')).toBe(false);
     applySchool(BH);
   });
   it('turns white paper transparent and keeps dark ink', () => {

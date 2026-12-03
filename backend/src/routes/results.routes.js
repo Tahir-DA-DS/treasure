@@ -6,6 +6,7 @@ const { need } = require('../lib/permissions');
 const { getClass } = require('../services/lookup');
 const classStatus = require('../services/classStatus');
 const { compute, termIdx } = require('../services/grading');
+const { current: signature } = require('../services/signature');
 
 const express = require('express');
 const api = express.Router();
@@ -18,7 +19,7 @@ api.get('/classes/:id/averages', need('admin', 'management'), h(async (q, r) => 
 }));
 api.get('/classes/:id/results', need('admin', 'management'), h(async (q, r) => {
   const c = await getClass(q.params.id), s = await classStatus(c), term = ((await Cfg.findById('term')) || {}).v || {};
-  r.json({ status: s.st, term, scale: school.grades, class: { id: c._id, name: c.name, level: c.level }, pupils: s.st.ready ? compute(c, s.L, s.sheets, s.reps, term) : null });
+  r.json({ status: s.st, term: { ...term, signature: await signature() }, scale: school.grades, class: { id: c._id, name: c.name, level: c.level }, pupils: s.st.ready ? compute(c, s.L, s.sheets, s.reps, term) : null });
 }));
 api.post('/classes/:id/save-averages', need('admin', 'management'), h(async (q, r) => {
   const c = await getClass(q.params.id), s = await classStatus(c), term = ((await Cfg.findById('term')) || {}).v || {}, ti = termIdx(term.term);
