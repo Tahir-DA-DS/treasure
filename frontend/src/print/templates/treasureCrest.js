@@ -44,7 +44,7 @@ export function buildTreasureCrest(pupil, cls, term, { draft = false } = {}) {
           h('table', {}, h('tr', {}, h('th', {}), [5, 4, 3, 2, 1].map(v => h('th', { class: 'n' }, v))), behaviour)),
         h('div', { class: 'tsc' }, h('h4', {}, 'GRADING SCALE'),
           school.grades.map(g => h('div', { class: 'rw' }, h('span', {}, g[3]), h('i'), h('span', {}, g[1]))))),
-      h('div', { class: 'tfees' }, h('h3', {}, 'FEES SUMMARY:'),
+      school.features.fees && h('div', { class: 'tfees' }, h('h3', {}, 'FEES SUMMARY:'),
         h('div', { class: 'trio' }, ln("Next Term's Fee:", money(fees.next)), ln('Fees Owed:', money(fees.owed)), ln('Total:', money(total)))),
       ln("CLASS TEACHER'S REMARK:", rep.rem, true), ln("H/M's REMARKS:", rep.prin, true),
       h('div', { class: 'tsg' }, ln("CLASS TEACHER'S SIGN / DATE:", '', true), ln("HEAD MASTER'S SIGN / DATE:", term.date, true)),

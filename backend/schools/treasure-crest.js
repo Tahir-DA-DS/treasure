@@ -22,7 +22,7 @@ module.exports = {
   behaviour: ['Attentiveness', 'Honesty', 'Neatness', 'Cooperation with others', 'Attitude to Academic work'],
 
   features: {
-    fees: true,
+    fees: false,
     subjectPosition: true,
     attendanceLabel: 'Times absent',
     showPosition: 'setting',
