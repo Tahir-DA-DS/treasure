@@ -4,7 +4,9 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { session } from '../src/state/session.js';
 import { findFlags } from '../src/lib/flags.js';
 import { missingFields, incompleteReports } from '../src/lib/reportCheck.js';
-import { applySchool } from '../src/school.js';
+import { applySchool, applyBrand } from '../src/school.js';
+import { renderLogin } from '../src/views/login.js';
+import { pupilFileName, uniqueNames } from '../src/lib/fileName.js';
 import { BH, TC } from './schools.js';
 import { buildSheet } from '../src/print/sheet.js';
 
@@ -172,11 +174,11 @@ describe('result sheet templates', () => {
   const pupil = { id: 'p1', name: 'David Steven', adm: '0014', rows: [{ subject: 'Mathematics', a: 18, b: 17, e: 50, total: 85, hi: 90, lo: 20, grade: 'B+', remark: 'Very Good', pos: 2 }],
     obtainable: 100, obtained: 85, average: 85, position: 2, classSize: 30, terms: [85, null, null],
     report: { b: [5, 4, 3, 2, 1], att: 3, rem: 'Good', prin: 'Well done', st: '', fees: { next: 45000, owed: 10000 } } };
-  const cls = { name: 'Primary 4', level: 'primary' }, term = { term: 'Second Term', session: '2025/2026', date: '1 Apr' };
+  const cls = { name: 'Primary 4', level: 'primary' }, term = { term: 'Second Term', session: '2025/2026', date: '1 Apr', pos: 'yes' };
 
   it('Bright Hills keeps its own design', () => {
     applySchool(BH);
-    const el = buildSheet({ ...pupil, rows: [{ ...pupil.rows[0], grade: 'A', remark: 'Excellent' }] }, cls, term);
+    const el = buildSheet({ ...pupil, rows: [{ ...pupil.rows[0], grade: 'A', remark: 'Excellent' }] }, cls, { ...term, pos: 'no' });
     expect(el.classList.contains('tc')).toBe(false);
     expect(el.textContent).toContain('BRIGHT HILLS ACADEMY'); expect(el.textContent).toContain('Days of Attendance'); expect(el.textContent).not.toMatch(/Position =/);
     expect(el.querySelectorAll('.beh td.f').length).toBeGreaterThan(0);
@@ -192,7 +194,38 @@ describe('result sheet templates', () => {
     expect(t).not.toMatch(/\[object|undefined|null/);
     applySchool(BH);
   });
+  it('Treasure Crest without fees: no fees block on the sheet', () => {
+    applySchool({ ...TC, features: { ...TC.features, fees: false } });
+    const t = buildSheet(pupil, cls, term).textContent;
+    expect(t).not.toContain('FEES SUMMARY'); expect(t).not.toContain('₦'); expect(t).toContain('BEHAVIOUR/AFFECTIVE DOMAIN');
+    applySchool(BH);
+  });
   it('status only where the school wants it', () => {
     applySchool(TC); expect(missingFields({ b: [3, 3, 3, 3, 3], att: 0, rem: 'ok' }, 'secondary')).toEqual([]);
+  });
+});
+
+describe('login page does not need the server', () => {
+  it('draws the sign-in form from the brand alone and keeps full settings untouched', () => {
+    applySchool(BH);
+    applyBrand({ id: 'treasure-crest', name: 'Treasure Crest Standard Academy', theme: { primary: '#780404' } });
+    const app = document.createElement('div');
+    renderLogin(app, () => {});
+    expect(app.querySelector('form')).not.toBeNull();
+    expect(app.querySelector('img').alt).toBe('Treasure Crest Standard Academy');
+    expect(app.textContent).toContain('Sign in');
+    applySchool(BH);
+  });
+});
+
+describe('file names for individual sheets', () => {
+  it('uses pupil name and class, safe for every system', () => {
+    expect(pupilFileName({ name: 'David Steven' }, { name: 'Primary 4' })).toBe('David-Steven_Primary-4');
+    expect(pupilFileName({ name: "Mary-Ann O'Neil / Jr." }, { name: 'JSS 1' })).toBe('Mary-Ann-O-Neil-Jr_JSS-1');
+    expect(pupilFileName({ name: 'Ọlá Adé' }, { name: 'SS 2' })).toBe('Ola-Ade_SS-2');
+    expect(pupilFileName({ name: '' }, { name: '' })).toBe('result');
+  });
+  it('keeps names unique inside a class', () => {
+    expect(uniqueNames([{ name: 'Ann Bee' }, { name: 'Ann Bee' }, { name: 'Tom Cat' }], { name: 'Primary 1' })).toEqual(['Ann-Bee_Primary-1', 'Ann-Bee_Primary-1-2', 'Tom-Cat_Primary-1']);
   });
 });
