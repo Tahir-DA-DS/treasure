@@ -31,3 +31,15 @@ test('Unknown school is rejected', () => {
   const r = spawnSync(process.execPath, ['-e', "require('./src/school')"], { cwd: __dirname + '/..', env: { ...process.env, SCHOOL: 'nope' } });
   assert.notEqual(r.status, 0);
 });
+
+test('signature route accepts only small PNG/JPEG data URLs', async () => {
+  const school = load('treasure-crest') && require('../src/school');
+  assert.equal(school.features.signature, true);
+  const src = require('node:fs').readFileSync(require.resolve('../src/routes/signature.routes.js'), 'utf8');
+  const re = new RegExp(src.match(/const VALID = \/(.*)\/;/)[1]);
+  assert.ok(re.test('data:image/png;base64,iVBORw0KGgo='));
+  assert.ok(re.test('data:image/jpeg;base64,/9j/4AAQ'));
+  assert.ok(!re.test('data:image/svg+xml;base64,PHN2Zz4='));
+  assert.ok(!re.test('data:text/html;base64,PGh0bWw+'));
+  assert.ok(!re.test('https://evil.example/x.png'));
+});

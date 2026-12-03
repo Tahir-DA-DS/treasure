@@ -23,6 +23,7 @@ module.exports = {
   behaviour: ['Attentiveness', 'Honesty', 'Neatness', 'Cooperation with others', 'Attitude to Academic work'],
 
   features: {
+    signature: false,
     fees: false,              // fees summary on the sheet (admin enters)
     subjectPosition: false,   // position in each subject
     attendanceLabel: 'Days attended',

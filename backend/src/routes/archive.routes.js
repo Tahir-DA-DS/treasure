@@ -5,6 +5,7 @@ const { Archive } = require('../models');
 const { E, h, oid } = require('../lib/errors');
 const { need } = require('../lib/permissions');
 const { closeCheck, closeTerm } = require('../services/termClose');
+const { current: signature } = require('../services/signature');
 
 api.get('/term/close-check', need('admin'), h(async (q, r) => r.json(await closeCheck())));
 api.post('/term/close', need('admin'), h(async (q, r) => r.json(await closeTerm(q.user, !!q.body.force))));
@@ -24,7 +25,7 @@ api.get('/archive', need('admin', 'management'), h(async (q, r) => {
 api.get('/archive/results', need('admin', 'management'), h(async (q, r) => {
   const d = await Archive.findOne({ session: String(q.query.session), term: String(q.query.term), class: oid(q.query.class) });
   if (!d) throw E(404, 'Not found in the archive');
-  r.json({ term: d.settings, class: { id: d.class, name: d.className, level: d.level }, complete: d.complete, pupils: d.pupils });
+  r.json({ term: { ...(d.settings || {}), signature: await signature() }, class: { id: d.class, name: d.className, level: d.level }, complete: d.complete, pupils: d.pupils });
 }));
 
 module.exports = api;

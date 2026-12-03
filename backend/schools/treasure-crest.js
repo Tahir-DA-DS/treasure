@@ -22,10 +22,11 @@ module.exports = {
   behaviour: ['Attentiveness', 'Honesty', 'Neatness', 'Cooperation with others', 'Attitude to Academic work'],
 
   features: {
-    fees: false,
+    signature: true,          // head master's signature image (admin uploads in Approve, Term settings)
+    fees: false,              // true = admin enters fees and they print on the sheet
     subjectPosition: true,
     attendanceLabel: 'Times absent',
-    showPosition: 'setting',
+    showPosition: 'setting',   // follows the Term switch, same as Bright Hills
     statusLevels: [],
   },
 

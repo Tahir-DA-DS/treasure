@@ -12,6 +12,7 @@ api.use(require('./sheets.routes'));
 api.use(require('./broadsheet.routes'));
 api.use(require('./reports.routes'));
 api.use(require('./term.routes'));
+api.use(require('./signature.routes'));
 api.use(require('./archive.routes'));
 api.use(require('./preview.routes'));
 api.use(require('./history.routes'));
